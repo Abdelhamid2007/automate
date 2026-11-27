@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Declic" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+    </style>
+    <color name="bg">#FFFDFBFF</color>
+    <color name="launcher_bg">#FF4F46E5</color>
+</resources>
