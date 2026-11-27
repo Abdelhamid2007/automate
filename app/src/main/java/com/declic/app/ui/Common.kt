@@ -102,7 +102,10 @@ fun IntInput(label: String, value: Int, onChange: (Int) -> Unit) {
 
 @Composable
 fun DoubleInput(label: String, value: Double, onChange: (Double) -> Unit, modifier: Modifier = Modifier) {
-    var text by remember(value) { mutableStateOf(if (value == 0.0) "" else value.toString()) }
+    var text by remember { mutableStateOf(if (value == 0.0) "" else value.toString()) }
+    LaunchedEffect(value) {
+        if (text.toDoubleOrNull() != value) text = if (value == 0.0) "" else value.toString()
+    }
     OutlinedTextField(
         value = text,
         onValueChange = { t ->

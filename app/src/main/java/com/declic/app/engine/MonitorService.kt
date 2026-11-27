@@ -157,7 +157,7 @@ class MonitorService : Service() {
             runCatching { getSystemService(ConnectivityManager::class.java).unregisterNetworkCallback(cb) }
         }
         configureLocation(false)
-        Engine.activeProfiles.value = emptySet()
+        Engine.reset()
         RunLog.add("Surveillance arrêtée")
         super.onDestroy()
     }

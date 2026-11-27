@@ -41,6 +41,13 @@ object Engine {
         }
     }
 
+    /** Oublie les profils actifs (appelé quand la surveillance s'arrête). */
+    @Synchronized
+    fun reset() {
+        active.clear()
+        activeProfiles.value = emptySet()
+    }
+
     @Synchronized
     fun evaluate(ctx: Context) {
         val data = Repository.data.value
