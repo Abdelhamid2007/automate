@@ -4,11 +4,16 @@ Déclic est une application Android d'automatisation : vous créez des **profils
 
 ## Installer l'application sur votre téléphone
 
-1. Sur le téléphone, ouvrez la page **[Releases](../../releases/latest)** de ce dépôt et touchez le fichier **`Declic-v0.1.X.apk`** pour le télécharger.
+1. Sur le téléphone, ouvrez la page **[Releases](../../releases/latest)** de ce dépôt et touchez le fichier **`Declic-v0.1.X.apk`** (édition Standard) pour le télécharger.
 2. Ouvrez le fichier téléchargé (notification de Chrome ou appli **Mes fichiers › Téléchargements**).
 3. Si Android demande l'autorisation : touchez **Paramètres**, activez **Autoriser à partir de cette source**, puis revenez.
 4. Touchez **Installer**. Si **Play Protect** affiche un avertissement (appli inconnue), touchez **Plus de détails › Installer quand même**.
 5. Ouvrez **Déclic**, puis touchez l'icône ⚠ en haut à droite et accordez les autorisations dont vous avez besoin.
+
+### Deux éditions
+
+- **Standard** (`Declic-v0.1.X.apk`) : tout sauf le déclencheur « Notification reçue ». À installer en priorité.
+- **Complète** (`Declic-complet-v0.1.X.apk`) : ajoute « Notification reçue ». Comme elle lit les notifications, la protection anti-fraude de Google Play Protect bloque son installation depuis le navigateur (« App blocked to protect your device »). Pour l'installer quand même : Play Store › photo de profil › **Play Protect** › ⚙ › désactivez **Analyser les applis avec Play Protect**, installez l'APK, puis réactivez l'option. Elle s'installe par-dessus la Standard sans perdre vos profils.
 
 ### Réglages Samsung importants
 
@@ -40,7 +45,7 @@ Des exemples (désactivés) sont créés au premier lancement : « Batterie faib
 | Wi-Fi connecté (n'importe lequel ou un réseau précis) | Luminosité (niveau ou automatique) |
 | Bluetooth connecté (n'importe quel appareil ou un précis) | Ouvrir une appli, ouvrir un lien |
 | Lieu (rayon autour d'un point) | Panneau rapide Wi-Fi / Internet / Bluetooth / Volume / NFC |
-| Notification reçue (appli + texte) | Définir / effacer une variable (avec calcul), attendre, lancer une autre tâche, arrêter |
+| Notification reçue (appli + texte, édition Complète) | Définir / effacer une variable (avec calcul), attendre, lancer une autre tâche, arrêter |
 
 ### Pas encore inclus
 

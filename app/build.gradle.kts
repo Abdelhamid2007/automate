@@ -28,6 +28,21 @@ android {
         }
     }
 
+    flavorDimensions += "edition"
+    productFlavors {
+        // Sans écoute des notifications : s'installe sans blocage de Play Protect.
+        create("standard") {
+            dimension = "edition"
+            buildConfigField("boolean", "NOTIFICATIONS", "false")
+        }
+        // Avec le déclencheur « Notification reçue » : peut être bloquée par Play Protect.
+        create("complet") {
+            dimension = "edition"
+            versionNameSuffix = "-complet"
+            buildConfigField("boolean", "NOTIFICATIONS", "true")
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
@@ -51,6 +66,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     lint {
         checkReleaseBuilds = false

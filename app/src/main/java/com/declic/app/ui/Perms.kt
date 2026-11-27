@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.PowerManager
 import android.os.Process
 import android.provider.Settings
+import com.declic.app.BuildConfig
 import com.declic.app.engine.NotificationWatcher
 
 /** Une autorisation nécessaire à certaines fonctions, avec son état et la façon de l'accorder. */
@@ -83,7 +84,7 @@ object Perms {
             usageAccess(ctx),
             settingsIntent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS),
         )
-        list += PermItem(
+        if (BuildConfig.NOTIFICATIONS) list += PermItem(
             "Accès aux notifications", "Déclencheur « Notification reçue ».",
             notificationAccess(ctx),
             settingsIntent = Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS),

@@ -38,6 +38,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.declic.app.BuildConfig
 import com.declic.app.data.Repository
 import com.declic.app.engine.TaskRunner
 import com.declic.app.model.Profile
@@ -123,7 +124,7 @@ fun ProfileEditorScreen(id: String?, onDone: () -> Unit, onNewTask: () -> Unit) 
     }
 
     if (choosingType) {
-        ChoiceDialog("Type de déclencheur", triggerTemplates, { it.title() }, { choosingType = false }) {
+        ChoiceDialog("Type de déclencheur", triggerTemplates.filter { BuildConfig.NOTIFICATIONS || !it.isEvent }, { it.title() }, { choosingType = false }) {
             choosingType = false
             editing = -1 to it
         }

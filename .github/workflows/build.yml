@@ -24,10 +24,12 @@ jobs:
       - name: Compiler
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --stacktrace
+          ./gradlew assembleStandardRelease assembleCompletRelease --stacktrace
 
       - name: Renommer l'APK
-        run: cp app/build/outputs/apk/release/app-release.apk Declic-v0.1.${{ github.run_number }}.apk
+        run: |
+          cp app/build/outputs/apk/standard/release/app-standard-release.apk Declic-v0.1.${{ github.run_number }}.apk
+          cp app/build/outputs/apk/complet/release/app-complet-release.apk Declic-complet-v0.1.${{ github.run_number }}.apk
 
       - uses: actions/upload-artifact@v4
         with:
@@ -40,5 +42,5 @@ jobs:
         run: |
           gh release create "v0.1.${{ github.run_number }}" Declic-*.apk \
             --title "Déclic v0.1.${{ github.run_number }}" \
-            --notes "APK à installer sur votre téléphone. Voir le README pour les étapes." \
+            --notes "Installez **Declic-v0.1.${{ github.run_number }}.apk** (édition Standard). L'édition « complet » ajoute le déclencheur Notification reçue mais peut être bloquée par Play Protect : voir le README." \
             --latest
